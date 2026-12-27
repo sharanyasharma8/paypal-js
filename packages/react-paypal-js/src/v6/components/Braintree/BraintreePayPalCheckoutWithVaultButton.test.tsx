@@ -162,6 +162,7 @@ describe("BraintreePayPalCheckoutWithVaultButton", () => {
         amount="10.00"
         currency="USD"
         onApprove={onApprove}
+        shippingCallbackUrl="https://merchant.example.com/shipping"
       />,
     );
     expect(mockUseBraintreePayPalCheckoutWithVaultSession).toHaveBeenCalledWith(
@@ -180,6 +181,7 @@ describe("BraintreePayPalCheckoutWithVaultButton", () => {
         cancelUrl: undefined,
         displayName: undefined,
         presentationMode: undefined,
+        shippingCallbackUrl: "https://merchant.example.com/shipping",
         billingAgreementDetails: undefined,
         lineItems: undefined,
         shippingOptions: undefined,
