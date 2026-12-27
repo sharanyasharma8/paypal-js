@@ -50,6 +50,7 @@ export const BraintreePayPalCheckoutWithVaultButton = ({
   cancelUrl,
   displayName,
   presentationMode,
+  shippingCallbackUrl,
   // Object/array data options
   billingAgreementDetails,
   lineItems,
@@ -72,6 +73,7 @@ export const BraintreePayPalCheckoutWithVaultButton = ({
       cancelUrl,
       displayName,
       presentationMode,
+      shippingCallbackUrl,
       billingAgreementDetails,
       lineItems,
       shippingOptions,
