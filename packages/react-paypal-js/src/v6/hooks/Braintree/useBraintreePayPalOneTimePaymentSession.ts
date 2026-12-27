@@ -94,6 +94,7 @@ export function useBraintreePayPalOneTimePaymentSession({
   shippingOptions,
   amountBreakdown,
   shippingAddressOverride,
+  contactPreference,
 }: UseBraintreePayPalOneTimePaymentSessionProps): UseBraintreePayPalOneTimePaymentSessionReturn {
   const {
     braintreePayPalCheckoutInstance,
@@ -171,6 +172,7 @@ export function useBraintreePayPalOneTimePaymentSession({
           shippingOptions: memoizedShippingOptions,
           amountBreakdown: memoizedAmountBreakdown,
           shippingAddressOverride: memoizedShippingAddressOverride,
+          contactPreference,
           ...proxyCallbacks,
         }),
       failedSdkRef: failedInstanceRef,
@@ -206,6 +208,7 @@ export function useBraintreePayPalOneTimePaymentSession({
     memoizedShippingOptions,
     memoizedAmountBreakdown,
     memoizedShippingAddressOverride,
+    contactPreference,
     proxyCallbacks,
     setError,
   ]);
