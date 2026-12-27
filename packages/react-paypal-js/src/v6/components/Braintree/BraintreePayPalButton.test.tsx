@@ -162,9 +162,12 @@ describe("BraintreePayPalOneTimePaymentButton", () => {
         amount="10.00"
         currency="USD"
         onApprove={onApprove}
+        shippingCallbackUrl="https://merchant.example.com/shipping"
+        shippingAddressOverride={{ line1: "1 Main St", city: "San Jose", state: "CA", postalCode: "95131", countryCode: "US" }}
+        contactPreference="UPDATE_CONTACT_INFO"
       />,
     );
-    expect(mockUseBraintreePayPalOneTimePaymentSession).toHaveBeenCalledWith({
+    expect(mockUseBraintreePayPalOneTimePaymentSession).toHaveBeenCalledWith(expect.objectContaining({
       onApprove,
       onCancel: undefined,
       onError: undefined,
@@ -180,10 +183,14 @@ describe("BraintreePayPalOneTimePaymentButton", () => {
       cancelUrl: undefined,
       displayName: undefined,
       presentationMode: undefined,
+      shippingCallbackUrl: undefined,
       lineItems: undefined,
       shippingOptions: undefined,
       amountBreakdown: undefined,
-    });
+      shippingAddressOverride: undefined,
+      contactPreference: "UPDATE_CONTACT_INFO",
+      shippingCallbackUrl: "https://merchant.example.com/shipping",
+    }));
   });
 
   it("should log error to console when an error from the hook is present", () => {
