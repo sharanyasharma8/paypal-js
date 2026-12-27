@@ -60,10 +60,13 @@ export const BraintreePayPalOneTimePaymentButton = ({
   cancelUrl,
   displayName,
   presentationMode,
+  shippingCallbackUrl,
   // Object/array data options
   lineItems,
   shippingOptions,
   amountBreakdown,
+  shippingAddressOverride,
+  contactPreference,
 }: BraintreePayPalButtonProps): React.JSX.Element | null => {
   const { error, isPending, handleClick } =
     useBraintreePayPalOneTimePaymentSession({
@@ -82,9 +85,12 @@ export const BraintreePayPalOneTimePaymentButton = ({
       cancelUrl,
       displayName,
       presentationMode,
+      shippingCallbackUrl,
       lineItems,
       shippingOptions,
       amountBreakdown,
+      shippingAddressOverride,
+      contactPreference,
     });
   const { isHydrated } = useBraintreePayPal();
 
