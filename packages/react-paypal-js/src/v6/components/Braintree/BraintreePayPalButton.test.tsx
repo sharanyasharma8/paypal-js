@@ -183,11 +183,16 @@ describe("BraintreePayPalOneTimePaymentButton", () => {
       cancelUrl: undefined,
       displayName: undefined,
       presentationMode: undefined,
-      shippingCallbackUrl: undefined,
       lineItems: undefined,
       shippingOptions: undefined,
       amountBreakdown: undefined,
-      shippingAddressOverride: undefined,
+      shippingAddressOverride: {
+        line1: "1 Main St",
+        city: "San Jose",
+        state: "CA",
+        postalCode: "95131",
+        countryCode: "US",
+      },
       contactPreference: "UPDATE_CONTACT_INFO",
       shippingCallbackUrl: "https://merchant.example.com/shipping",
     }));
